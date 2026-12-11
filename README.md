@@ -15,4 +15,6 @@ from finance import bank_metrics
 print(bank_metrics(100, 5, 95, 2, 10, 200, 50))
 ```
 
-Open `docs/index.html` for a browser-based NPA calculator. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution instructions. Licensed under MIT.
+Open `docs/index.html` for browser calculators covering GNPA, NNPA, ROA, ROE, growth, DCF and volatility. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution instructions. Licensed under MIT.
+
+Run browser calculation tests with `node --test tests/finance.test.js` (Node 22). Negative equity is supported but requires careful interpretation of ROE; NPA amounts must be nonnegative and cannot exceed their respective advances. Conventional growth from a negative base can be misleading.
