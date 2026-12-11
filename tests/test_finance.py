@@ -10,3 +10,12 @@ class FinanceTests(unittest.TestCase):
         with self.assertRaises(ValueError): dcf([100], .05,.05)
     def test_volatility(self): self.assertEqual(volatility([.01,.01]),0)
     def test_bank(self): self.assertAlmostEqual(bank_metrics(100,5,95,2,10,200,50)['ROA'],.05)
+    def test_invalid_npa(self):
+        with self.assertRaises(ValueError): bank_metrics(100,101,95,2,10,200,50)
+    def test_negative_npa(self):
+        with self.assertRaises(ValueError): bank_metrics(100,5,95,-2,10,200,50)
+    def test_negative_equity(self):
+        self.assertAlmostEqual(bank_metrics(100,5,95,2,10,200,-50)['ROE'],-.2)
+    def test_invalid_periods(self):
+        for p in (float('nan'),float('inf'),0):
+            with self.assertRaises(ValueError): volatility([.01,.02],p)
